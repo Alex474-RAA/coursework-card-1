@@ -1,0 +1,34 @@
+[tool.poetry]
+name = "coursework-card-1"
+version = "0.1.0"
+description = "Bank transaction analysis coursework"
+authors = ["Alex474-RAA <addressee8@mail.ru>"]
+readme = "README.md"
+packages = [{include = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+pandas = "^2.0.0"
+requests = "^2.31.0"
+openpyxl = "^3.1.0"
+python-dotenv = "^1.0.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 119
+exclude = '''/(\.git)/'''
+
+[tool.isort]
+line_length = 119
+
+[tool.mypy]
+disallow_untyped_defs = true
+warn_return_any = true
+exclude = ['venv/']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
